@@ -1,0 +1,1208 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>편입 트래커 — 경희대 약과학과</title>
+<style>
+:root{
+  --bg:#fbfbfc; --fg:#141418; --mut:#82828c; --line:#e2e2e8;
+  --line2:#c6c6d0; --card:#ffffff; --pt:#1a4f8a; --pt-bg:#eef3fa;
+  --ok:#2f6b52; --warn:#8a6f18;
+  --f: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Segoe UI", system-ui, sans-serif;
+  --m: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111114; --fg:#e6e7ea; --mut:#8b8b95; --line:#28282e; --line2:#3c3c45;
+    --card:#18181c; --pt:#79aee6; --pt-bg:#16243a;
+    --ok:#7fb99a; --warn:#c9a744;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111114; --fg:#e6e7ea; --mut:#8b8b95; --line:#28282e; --line2:#3c3c45;
+  --card:#18181c; --pt:#79aee6; --pt-bg:#16243a;
+  --ok:#7fb99a; --warn:#c9a744;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);
+  font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+header{border-bottom:1px solid var(--line2);padding:28px 0 18px;margin-bottom:0}
+h1{font-size:19px;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+.sub{font-size:12.5px;color:var(--mut);font-family:var(--m)}
+.dday{display:flex;gap:22px;align-items:baseline;margin-top:14px;flex-wrap:wrap}
+.dd-n{font-size:34px;font-weight:300;font-family:var(--m);color:var(--pt);letter-spacing:-.02em}
+.dd-l{font-size:12px;color:var(--mut)}
+nav{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:28px;
+  overflow-x:auto;position:sticky;top:0;background:var(--bg);z-index:20}
+nav button{background:none;border:none;border-bottom:2px solid transparent;
+  padding:13px 16px;font-size:13.5px;color:var(--mut);cursor:pointer;
+  font-family:inherit;white-space:nowrap}
+nav button:hover{color:var(--fg)}
+nav button.on{color:var(--fg);border-bottom-color:var(--pt);font-weight:500}
+section{display:none}section.on{display:block}
+h2{font-size:14px;font-weight:600;margin:34px 0 12px;letter-spacing:.02em}
+h2:first-child{margin-top:6px}
+.hint{font-size:12.5px;color:var(--mut);margin:-6px 0 14px;line-height:1.55}
+.card{border:1px solid var(--line);background:var(--card);padding:18px;margin-bottom:16px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row.tight{gap:6px}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:5px}
+input,select,textarea{font-family:inherit;font-size:14px;background:var(--bg);
+  color:var(--fg);border:1px solid var(--line2);padding:8px 10px;border-radius:0;width:100%}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--pt);border-color:var(--pt)}
+textarea{resize:vertical;line-height:1.65;min-height:90px}
+button.b{background:var(--fg);color:var(--bg);border:1px solid var(--fg);
+  padding:8px 15px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+button.b:hover{opacity:.85}
+button.g{background:none;color:var(--fg);border:1px solid var(--line2);
+  padding:8px 15px;font-size:13px;cursor:pointer;font-family:inherit;white-space:nowrap}
+button.g:hover{border-color:var(--fg)}
+button.s{background:none;border:1px solid var(--line2);color:var(--mut);
+  padding:3px 9px;font-size:11.5px;cursor:pointer;font-family:inherit}
+button.s:hover{color:var(--fg);border-color:var(--fg)}
+button.s.on{background:var(--pt);border-color:var(--pt);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:11.5px;
+  padding:7px 8px;border-bottom:1px solid var(--line2);letter-spacing:.03em}
+td{padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.mono{font-family:var(--m);font-size:12.5px}
+.pt{color:var(--pt)}.ok{color:var(--ok)}.warn{color:var(--warn)}.mut{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.stat{border:1px solid var(--line);padding:14px 16px;background:var(--card)}
+.stat .n{font-size:26px;font-family:var(--m);font-weight:300;letter-spacing:-.02em}
+.stat .l{font-size:11.5px;color:var(--mut);margin-top:2px}
+.bar{height:7px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--pt)}
+.tagbar{display:flex;height:26px;border:1px solid var(--line2);overflow:hidden;margin:10px 0 6px}
+.tagbar>i{display:block;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--mut)}
+.leg span{display:flex;align-items:center;gap:5px}
+.sw{width:9px;height:9px;display:inline-block}
+.chip{display:inline-block;font-size:11px;padding:2px 7px;border:1px solid var(--line2);
+  color:var(--mut);margin-right:4px;font-family:var(--m)}
+.chip.a{background:var(--pt-bg);border-color:var(--pt);color:var(--pt)}
+pre.pr{background:var(--bg);border:1px solid var(--line2);padding:14px;font-family:var(--m);
+  font-size:12px;line-height:1.62;white-space:pre-wrap;word-break:break-word;
+  max-height:340px;overflow:auto;margin:0}
+.log{border:1px solid var(--line);padding:14px;margin-bottom:10px;background:var(--card)}
+.log h4{margin:0 0 7px;font-size:12.5px;font-family:var(--m);color:var(--pt);font-weight:500}
+.log p{margin:0;font-size:13px;white-space:pre-wrap;line-height:1.62}
+.empty{color:var(--mut);font-size:13px;padding:22px 0;text-align:center}
+.sep{border:none;border-top:1px solid var(--line);margin:26px 0}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);
+  background:var(--fg);color:var(--bg);padding:10px 20px;font-size:13px;
+  opacity:0;pointer-events:none;transition:opacity .2s;z-index:99}
+.toast.on{opacity:1}
+h2{display:flex;align-items:center;gap:8px}
+button.qb{width:17px;height:17px;min-width:17px;border-radius:50%;border:1px solid var(--line2);
+  background:none;color:var(--mut);font-size:10.5px;line-height:1;cursor:pointer;
+  font-family:inherit;padding:0;display:inline-flex;align-items:center;justify-content:center}
+button.qb:hover{border-color:var(--pt);color:var(--pt)}
+button.qb.on{background:var(--pt);border-color:var(--pt);color:#fff}
+.hbox{display:none;border:1px solid var(--line2);border-left:2px solid var(--pt);
+  background:var(--card);padding:15px 17px;margin:0 0 15px;font-size:13px;line-height:1.68}
+.hbox.on{display:block}
+.hbox h5{margin:14px 0 7px;font-size:12px;font-weight:600;color:var(--pt);letter-spacing:.02em}
+.hbox h5:first-child{margin-top:0}
+.hbox p{margin:0 0 8px}
+.hbox ul{margin:0 0 8px;padding-left:17px}
+.hbox li{margin-bottom:4px}
+.hbox table{font-size:12px;margin:6px 0 10px}
+.hbox th{font-size:11px;padding:5px 7px}
+.hbox td{padding:5px 7px}
+.hbox .rule{border-left:2px solid var(--line2);padding-left:11px;margin:9px 0;color:var(--mut)}
+.warnbox{border-left:2px solid var(--pt);padding:10px 14px;background:var(--pt-bg);
+  font-size:12.5px;margin:12px 0;color:var(--fg)}
+details{border:1px solid var(--line);padding:12px 14px;margin-bottom:10px;background:var(--card)}
+summary{cursor:pointer;font-size:13px;font-weight:500}
+details[open] summary{margin-bottom:10px;color:var(--pt)}
+@media(max-width:640px){.wrap{padding:0 14px 70px}.dd-n{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>편입 트래커</h1>
+  <div class="sub">경희대학교 약과학과 학사편입 · 2027학년도</div>
+  <div class="dday">
+    <div><span class="dd-n" id="dd">—</span> <span class="dd-l">D-day (12/26 토)</span></div>
+    <div><span class="dd-n mono" id="wk">—</span> <span class="dd-l">현재 주차</span></div>
+    <div><span class="dd-n mono" id="ph">—</span> <span class="dd-l">Phase</span></div>
+  </div>
+</header>
+
+<nav>
+  <button class="on" data-t="dash">대시보드</button>
+  <button data-t="prog">진도·회독</button>
+  <button data-t="wrong">오답 분석</button>
+  <button data-t="log">설명 로그</button>
+  <button data-t="prompt">프롬프트</button>
+  <button data-t="week">주간 결산</button>
+  <button data-t="data">데이터</button>
+</nav>
+
+<!-- ══════════ 대시보드 ══════════ -->
+<section id="dash" class="on">
+  <div class="grid3">
+    <div class="stat"><div class="n" id="s-days">—</div><div class="l">남은 일수</div></div>
+    <div class="stat"><div class="n" id="s-hours">—</div><div class="l">누적 순공 (h)</div></div>
+    <div class="stat"><div class="n" id="s-logs">—</div><div class="l">설명 로그</div></div>
+    <div class="stat"><div class="n" id="s-wrong">—</div><div class="l">오답 기록</div></div>
+  </div>
+
+  <h2>오답 원인 분포</h2>
+  <div class="hint">전체 누적. 40% 이상인 항목이 있으면 아래 처방을 적용한다.</div>
+  <div class="card">
+    <div class="tagbar" id="tb"></div>
+    <div class="leg" id="tl"></div>
+    <div id="tdiag"></div>
+  </div>
+
+  <h2>오늘 체크리스트</h2>
+  <div class="hint">순공 시간이 목표에 못 미쳐도 아래 6개를 지켰으면 그날은 성공이다.</div>
+  <div class="card">
+    <div class="row"><input type="date" id="ck-date" style="max-width:170px"></div>
+    <div style="margin-top:12px" id="cklist"></div>
+    <div class="row" style="margin-top:14px">
+      <div style="max-width:150px">
+        <label>오늘 순공 (시간)</label>
+        <input type="number" id="ck-h" step="0.5" min="0" max="10" placeholder="7.0">
+      </div>
+      <button class="b" id="ck-save" style="align-self:flex-end">저장</button>
+    </div>
+  </div>
+
+  <h2>진도 요약</h2>
+  <div class="card" id="progsum"></div>
+</section>
+
+<!-- ══════════ 진도·회독 ══════════ -->
+<section id="prog">
+  <h2>화학 — 줌달 / 박인규 2000제</h2>
+  <div class="hint">회독 버튼을 눌러 카운터를 올린다. ● = 완료, 숫자 = 문제 회독 수.</div>
+  <div class="card scroll"><table id="t-chem"></table></div>
+
+  <h2>생물 — 캠벨 12판 / 서가영 5000제</h2>
+  <div class="hint">제외 단원은 회색으로 표시된다. 기출 문항 수 순으로 정렬되어 있다.</div>
+  <div class="card scroll"><table id="t-bio"></table></div>
+
+  <h2>암기표 6장 — 백지 재현</h2>
+  <div class="hint">W10(10/19)부터 격일 2장. 3회 연속 완벽 재현하면 주 1회로 강등한다.</div>
+  <div class="card scroll"><table id="t-memo"></table></div>
+</section>
+
+<!-- ══════════ 오답 분석 ══════════ -->
+<section id="wrong">
+  <h2>오답 입력</h2>
+  <div class="hint">단원이 아니라 <b>원인</b>으로 태그한다. 원인을 알아야 처방이 나온다.</div>
+  <div class="card">
+    <div class="grid2">
+      <div>
+        <label>날짜</label><input type="date" id="w-date">
+      </div>
+      <div>
+        <label>과목</label>
+        <select id="w-sub"><option>화학</option><option>생물</option></select>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label>출처 (예: 2000제 06단원 p.133 / 2023 기출 7번)</label>
+        <input id="w-src" placeholder="2000제 06단원 p.133"></div>
+      <div><label>단원 / 챕터</label><input id="w-unit" placeholder="줌달 Ch6 열화학"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>원인 (5종 중 택 1)</label>
+      <div class="row tight" id="w-tags"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>한 줄 메모 (무엇을 몰랐는가)</label>
+      <input id="w-memo" placeholder="헤스 법칙에서 역반응 부호를 안 바꿈">
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="b" id="w-add">기록</button>
+      <span class="mut" style="font-size:12px">기록 즉시 저장된다</span>
+    </div>
+  </div>
+
+  <h2>단원별 오답 집중도</h2>
+  <div class="card scroll"><table id="t-unit"></table></div>
+
+  <h2>오답 목록</h2>
+  <div class="row" style="margin-bottom:10px">
+    <select id="w-filter" style="max-width:210px">
+      <option value="">전체 원인</option>
+    </select>
+    <select id="w-fsub" style="max-width:130px">
+      <option value="">전체 과목</option><option>화학</option><option>생물</option>
+    </select>
+  </div>
+  <div class="card scroll"><table id="t-wrong"></table></div>
+</section>
+
+<!-- ══════════ 설명 로그 ══════════ -->
+<section id="log">
+  <h2>오늘의 설명 (B6 인출 블록 · 15분)</h2>
+  <div class="hint">책 덮고 쓴다. <b>"아직 설명 못 하는 것"이 비어 있으면 그날은 인출을 안 한 것이다.</b></div>
+  <div class="card">
+    <div class="grid2">
+      <div><label>날짜</label><input type="date" id="l-date"></div>
+      <div><label>오늘 범위</label><input id="l-range" placeholder="화: 줌달 Ch6 / 생: 캠벨 10장"></div>
+    </div>
+    <div style="margin-top:12px">
+      <label>핵심 개념 3개를 내 말로</label>
+      <textarea id="l-core" rows="5" placeholder="1.&#10;2.&#10;3."></textarea>
+    </div>
+    <div style="margin-top:12px">
+      <label>오늘 틀린 문제 1개 — 진짜 원인까지</label>
+      <textarea id="l-miss" rows="4" placeholder="문제:&#10;내 풀이:&#10;정답 풀이:&#10;진짜 원인:"></textarea>
+    </div>
+    <div style="margin-top:12px">
+      <label class="pt">★ 내가 아직 설명 못 하는 것 (매일 최소 1개)</label>
+      <textarea id="l-gap" rows="3" placeholder="엔트로피가 왜 상태함수인지 설명이 안 됨"></textarea>
+    </div>
+    <div class="row" style="margin-top:14px">
+      <button class="b" id="l-save">저장</button>
+      <button class="g" id="l-copy">저장 + 프롬프트 복사</button>
+    </div>
+  </div>
+
+  <h2>누적 기록</h2>
+  <div id="loglist"></div>
+</section>
+
+<!-- ══════════ 프롬프트 ══════════ -->
+<section id="prompt">
+  <h2>일일 프롬프트 — 7개 검사 항목</h2>
+  <div class="hint">가장 최근 설명 로그로 자동 조립된다. 복사해서 AI에 붙여넣고, 지적받은 부분만 <b>재설명(10분)</b>한다.</div>
+  <div class="row" style="margin-bottom:10px">
+    <select id="p-pick" style="max-width:230px"></select>
+    <button class="b" id="p-copy">복사</button>
+  </div>
+  <pre class="pr" id="p-out"></pre>
+
+  <hr class="sep">
+
+  <h2>단원 프롬프트 — D+7 복습용</h2>
+  <div class="hint">단원 하나를 통째로 설명한 뒤 쓴다. 결합 유형 2개를 지목받는 게 핵심이다.</div>
+  <div class="row" style="margin-bottom:10px">
+    <input id="p7-unit" placeholder="줌달 Ch15 산-염기 평형" style="max-width:300px">
+    <button class="b" id="p7-copy">복사</button>
+  </div>
+  <pre class="pr" id="p7-out"></pre>
+
+  <hr class="sep">
+
+  <h2>문제 생성 프롬프트 — 문제집 구멍 메우기</h2>
+  <div class="hint">서가영 5000제가 못 메우는 2곳 + 5점 결합유형. 03번 파일 §6과 동일하다.</div>
+  <div class="row" style="margin-bottom:10px">
+    <select id="pg-pick" style="max-width:300px">
+      <option value="evo">진화·집단유전 (기출 5 / 교재 5쪽)</option>
+      <option value="gene">유전자 발현 조절 (기출 12 / 교재 6쪽)</option>
+      <option value="comb">5점 결합유형 (화 10 + 생 10)</option>
+    </select>
+    <button class="b" id="pg-copy">복사</button>
+  </div>
+  <pre class="pr" id="pg-out"></pre>
+</section>
+
+<!-- ══════════ 주간 결산 ══════════ -->
+<section id="week">
+  <h2>자가진단 기록</h2>
+  <div class="hint">매주 일요일 08:15~09:45, 30문항 90분. 시험과 동일 조건으로 친다.</div>
+  <div class="card">
+    <div class="grid3">
+      <div><label>주차</label><input id="q-wk" placeholder="W6"></div>
+      <div><label>화학 (/15)</label><input type="number" id="q-c" min="0" max="15"></div>
+      <div><label>생물 (/15)</label><input type="number" id="q-b" min="0" max="15"></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <button class="b" id="q-add">기록</button>
+    </div>
+  </div>
+  <div class="card scroll"><table id="t-quiz"></table></div>
+
+  <h2>주간 일괄 복사</h2>
+  <div class="hint">그 주 설명 로그 7개를 한 번에 묶어 복사한다. 일요일 11:00~11:30에 쓴다.</div>
+  <div class="card">
+    <div class="row">
+      <div style="max-width:170px"><label>주 시작일 (월요일)</label><input type="date" id="wk-from"></div>
+      <button class="b" id="wk-copy" style="align-self:flex-end">7일치 복사</button>
+    </div>
+    <div class="mut" style="font-size:12px;margin-top:10px" id="wk-info"></div>
+  </div>
+  <pre class="pr" id="wk-out"></pre>
+</section>
+
+<!-- ══════════ 데이터 ══════════ -->
+<section id="data">
+  <h2>백업</h2>
+  <div class="hint">모든 기록은 이 브라우저의 localStorage에만 저장된다. <b>주 1회 내보내기를 권한다.</b></div>
+  <div class="card">
+    <div class="row">
+      <button class="b" id="d-exp">JSON 내보내기</button>
+      <button class="g" id="d-imp">JSON 불러오기</button>
+      <input type="file" id="d-file" accept=".json" style="display:none">
+    </div>
+  </div>
+
+  <h2>계획 요약</h2>
+  <details>
+    <summary>Phase별 과목 배분</summary>
+    <div class="scroll"><table class="mono" style="font-size:12px">
+      <tr><th>Phase</th><th>주차</th><th>기간</th><th>화학</th><th>생물</th></tr>
+      <tr><td>1</td><td>W0~W5</td><td>8/11~9/20</td><td>60%</td><td>40%</td></tr>
+      <tr><td>2</td><td>W6~W10</td><td>9/21~10/25</td><td>55%</td><td>45%</td></tr>
+      <tr><td>3</td><td>W11~W15</td><td>10/26~11/29</td><td>45%</td><td>55%</td></tr>
+      <tr><td>4</td><td>W16~W19</td><td>11/30~12/26</td><td>50%</td><td>50%</td></tr>
+    </table></div>
+  </details>
+  <details>
+    <summary>실전 모의 6회 배치</summary>
+    <div class="scroll"><table class="mono" style="font-size:12px">
+      <tr><th>회</th><th>주차</th><th>날짜</th><th>기출</th><th>목표</th></tr>
+      <tr><td>1</td><td>W3</td><td>9/5(토)</td><td>2021</td><td>④개수 진단</td></tr>
+      <tr><td>2</td><td>W9</td><td>10/17(토)</td><td>2022</td><td>40%</td></tr>
+      <tr><td>3</td><td>W13</td><td>11/14(토)</td><td>2023</td><td>60%</td></tr>
+      <tr><td>4</td><td>W15</td><td>11/28(토)</td><td>2024</td><td>65%</td></tr>
+      <tr><td>5</td><td>W17</td><td>12/12(금)</td><td>2025</td><td>72%</td></tr>
+      <tr><td>6</td><td>W18</td><td>12/19(토)</td><td>2026</td><td>75%</td></tr>
+    </table></div>
+  </details>
+  <details>
+    <summary>불변 규칙</summary>
+    <ul style="font-size:13px;margin:0;padding-left:20px;line-height:1.9">
+      <li>하루 순공 <b>8시간 상한</b> · 주 <b>44시간</b> 표준</li>
+      <li>주 1회 <b>반일(일요일 오후) 강제 휴식</b> — 밀려도 쓰지 않는다</li>
+      <li>하루 복습 <b>60분 상한</b> · 초과분은 이월 · <b>3일 연속 밀리면 소멸</b></li>
+      <li>암기표 15분은 복습 60분에 <b>포함되지 않는다</b> (별도 트랙)</li>
+      <li>한 과목 <b>주 12시간 하한</b> (망각 방지 최소선)</li>
+      <li>줌달 Ch18 전기화학 개념을 <b>W10(10/25)까지</b> 완료</li>
+      <li>D-14(12/12) 이후 <b>신규 단원 진입 금지</b></li>
+      <li><b>00:00 취침 · 07:00 기상 · 7시간 수면</b></li>
+    </ul>
+  </details>
+</section>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+const K='khu-pharm-tracker-v1';
+const EXAM=new Date(2026,11,26);
+const TAGS=['개념부정확','계산실수','문제해석','시간부족','아예모름'];
+const TAGC=['#1a4f8a','#4a86c5','#8fb4d9','#6e6c78','#24232a'];
+const RX={
+ '개념부정확':'이해했다고 착각한 상태. → D+7 AI 설명 슬롯을 주3회→주5회로 증량. 문제량은 그대로.',
+ '계산실수':'개념 문제가 아니라 절차 문제다. → ①풀이 양식 표준화(단위 먼저·유효숫자 마지막) ②검산 30초 습관 ③문제량을 줄이고 정확도 우선으로 전환.',
+ '문제해석':'조건 누락·함정 미인지. → 문제 읽을 때 조건에 무조건 밑줄. 기출 5점 문항 지문만 20개 정독. 회수가 가장 빠른 유형이다.',
+ '시간부족':'유형 인식 속도 문제. → 문제 첫 줄만 읽고 "어느 단원·어느 공식"인지 10초 내 판정하는 훈련 50문항.',
+ '아예모름':'진짜 미학습. → ①해당 단원 인강 발동 ②출제빈도 확인 후 저출제 단원이면 버린다.'
+};
+const CK=['07:00 기상','07:30 독서실 착석','점심 60분 (독서실 밖)',
+          '★ B6 AI 인출 45분','★ B7 암기표 15분 (W10~)','00:00 취침'];
+
+// ── 진도 데이터: 00번 범위분석의 확정치 ──
+const CHEM=[
+ ['Ch18 전기화학','17',15,'필수',12],['Ch6 열화학','06',10,'필수',10],
+ ['Ch12 반응속도론','11',8,'필수',9],['Ch15 산-염기 평형','14',8,'필수',9],
+ ['Ch21 배위화학','18',8,'필수',9],['Ch3 화학량론','03',7,'필수',9],
+ ['Ch7 원자구조·주기성','07',7,'필수',9],['Ch11 용액의 특성','10',6,'필수',7],
+ ['Ch13 화학평형','12',6,'필수',7],['Ch8+9 결합·오비탈','08',8,'필수',7],
+ ['Ch16 용해도·착이온평형','15',5,'필수',7],['Ch17 자발성·엔트로피','16',4,'필수',5],
+ ['Ch4 용액의 화학량론','04',3,'필수',5],['Ch5 기체','05',3,'필수',5],
+ ['Ch14 산과 염기','13',3,'필수',5],['Ch22 유기 분자','—',4,'중요',5],
+ ['Ch10 액체와 고체','09',2,'중요',4],['Ch1+2 기초·원자','01+02',1,'중요',4],
+ ['Ch19 핵화학','19',1,'최소',1.5],['점군','20',1,'최소',2],
+ ['Ch20 주족 원소','—',0,'제외',0],['분광학','21',0,'제외',0]
+];
+const BIO=[
+ ['18 유전자 발현 조절',12,'필수',7.3,2],['10 세포호흡',5,'필수',3.3,1],
+ ['19 DNA 기술',5,'필수',3.9,2],['23 소진화',5,'필수',3.1,2],
+ ['47 감염 방어(면역)',5,'필수',3.6,3],['48 전기적 신호(뉴런)',5,'필수',2.6,2],
+ ['7 세포의 구조와 기능',4,'필수',4.7,1],['16 핵산과 유전',4,'필수',3.0,2],
+ ['41 동물의 화학적 신호',4,'필수',3.0,3],['45 동물의 생식계',4,'필수',3.4,3],
+ ['50 동물의 감각과 운동',4,'필수',4.9,3],['6 에너지와 생명체(효소)',3,'필수',3.1,1],
+ ['12 세포분열',3,'필수',2.7,1],['13 감수분열',3,'필수',2.1,1],
+ ['26 바이러스',3,'중요',1.4,3],['8 세포막',2,'필수',2.6,1],
+ ['9 세포의 신호 교환',2,'필수',3.1,1],['11 광합성',2,'필수',3.6,1],
+ ['14 멘델 유전학',2,'필수',3.6,2],['15 연관과 염색체',2,'필수',2.9,2],
+ ['17 유전자의 발현',2,'필수',4.3,2],['20 유전체의 진화',2,'중요',1.8,3],
+ ['43 수송 시스템(순환·호흡)',2,'중요',4.6,3],['44 동물의 배설계',2,'중요',3.1,3],
+ ['46 동물의 발생',2,'중요',1.8,3],['49 동물의 신경 조절',2,'중요',1.6,3],
+ ['5 생체 거대 분자와 지질',1,'중요',2.0,1],['21 진화는 어떻게 작동',1,'중요',1.4,3],
+ ['27 원핵생물',1,'중요',1.4,3],['28 진핵생물의 기원',1,'중요',1.8,3],
+ ['40 동물의 몸',1,'중요',1.9,3],['42 동물의 소화계',1,'중요',1.6,3],
+ ['35~39 식물 (문제만)',2,'제외',4.0,3],['51~56 생태 (문제만)',1,'제외',4.0,3],
+ ['1~4 서론·원자·물·탄소',0,'제외',0,0],['22 계통발생의 재구성',0,'제외',0,0],
+ ['24 종분화 / 25 대진화',0,'제외',0,0],['29~34 생물 다양성',0,'제외',0,0]
+];
+const MEMO=[
+ ['① 호르몬표','분비샘 / 호르몬 / 표적 / 작용 / 되먹임','21-17, 24-22, 24-18, 26-23, 22-28, 25-30, 26-29'],
+ ['② 면역세포표','세포 / MHC / CD / 기능 / 선천·적응','23-26, 24-29, 25-29, 26-30, 21-26·27'],
+ ['③ 신경전달물질표','물질 / 흥분·억제 / 부위 / 관련 약물','23-29, 25-26, 22-29'],
+ ['④ 소화·간 기능표','효소 / 분비 부위 / 기질 / 산물','23-28, 23-25'],
+ ['⑤ 배엽 유래표','외·중·내배엽 → 조직·기관','25-28, 24-24'],
+ ['⑥ 비교생리표','호흡·순환·배설의 동물군별 차이','26-19, 21-19, 23-27, 26-28']
+];
+const WEEKS=[['W0','2026-08-11'],['W1','2026-08-17'],['W2','2026-08-24'],['W3','2026-08-31'],
+ ['W4','2026-09-07'],['W5','2026-09-14'],['W6','2026-09-21'],['W7','2026-09-28'],
+ ['W8','2026-10-05'],['W9','2026-10-12'],['W10','2026-10-19'],['W11','2026-10-26'],
+ ['W12','2026-11-02'],['W13','2026-11-09'],['W14','2026-11-16'],['W15','2026-11-23'],
+ ['W16','2026-11-30'],['W17','2026-12-07'],['W18','2026-12-14'],['W19','2026-12-21']];
+
+let D={chem:{},bio:{},memo:{},wrong:[],logs:[],quiz:[],check:{},hours:{}};
+
+function load(){try{const r=localStorage.getItem(K);if(r)D=Object.assign(D,JSON.parse(r));}catch(e){}}
+function save(){try{localStorage.setItem(K,JSON.stringify(D));}catch(e){toast('저장 실패: 저장공간 초과');}}
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),1700);}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function copy(t){
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>toast('복사됨'),()=>fb(t));}
+  else fb(t);
+  function fb(x){const a=document.createElement('textarea');a.value=x;a.style.position='fixed';a.style.opacity='0';
+    document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('복사됨');}catch(e){toast('복사 실패');}
+    document.body.removeChild(a);}
+}
+
+// ── 헤더 ──
+function header(){
+  const n=new Date();n.setHours(0,0,0,0);
+  const d=Math.ceil((EXAM-n)/86400000);
+  document.getElementById('dd').textContent=d>0?('D-'+d):(d===0?'D-DAY':'종료');
+  document.getElementById('s-days').textContent=d>0?d:0;
+  let w='—',p='—';
+  for(let i=WEEKS.length-1;i>=0;i--){if(n>=new Date(WEEKS[i][1]+'T00:00:00')){w=WEEKS[i][0];break;}}
+  const wn=parseInt(String(w).slice(1));
+  if(!isNaN(wn))p=wn<=5?'1':wn<=10?'2':wn<=15?'3':'4';
+  document.getElementById('wk').textContent=w;
+  document.getElementById('ph').textContent=p;
+  let h=0;for(const k in D.hours)h+=Number(D.hours[k])||0;
+  document.getElementById('s-hours').textContent=h.toFixed(1);
+  document.getElementById('s-logs').textContent=D.logs.length;
+  document.getElementById('s-wrong').textContent=D.wrong.length;
+}
+
+// ── 오답 분포 ──
+function tagStats(){
+  const c={};TAGS.forEach(t=>c[t]=0);
+  D.wrong.forEach(w=>{if(c[w.tag]!==undefined)c[w.tag]++;});
+  const tot=D.wrong.length;
+  const tb=document.getElementById('tb'),tl=document.getElementById('tl'),td=document.getElementById('tdiag');
+  if(!tot){tb.innerHTML='';tl.innerHTML='<span class="mut">오답 기록이 없다</span>';td.innerHTML='';return;}
+  tb.innerHTML=TAGS.map((t,i)=>{const p=c[t]/tot*100;
+    return p>0?`<i style="width:${p}%;background:${TAGC[i]}" title="${t} ${p.toFixed(0)}%"></i>`:'';}).join('');
+  tl.innerHTML=TAGS.map((t,i)=>`<span><i class="sw" style="background:${TAGC[i]}"></i>${t} ${c[t]} (${(c[t]/tot*100).toFixed(0)}%)</span>`).join('');
+  const hi=TAGS.filter(t=>tot>=10&&c[t]/tot>=0.4);
+  td.innerHTML=hi.length?hi.map(t=>`<div class="warnbox"><b>${t} ${(c[t]/tot*100).toFixed(0)}% — 처방</b><br>${RX[t]}</div>`).join(''):
+    (tot<10?'<div class="mut" style="font-size:12px;margin-top:8px">10건 이상 쌓이면 자동 진단이 나온다</div>':
+    '<div class="mut" style="font-size:12px;margin-top:8px">40% 이상인 항목 없음 — 특정 원인에 쏠리지 않았다</div>');
+}
+
+// ── 진도표 ──
+function progTables(){
+  let h='<tr><th>줌달 챕터</th><th>2000제</th><th>기출</th><th>분류</th><th>개념h</th><th>개념</th><th>문제 회독</th></tr>';
+  CHEM.forEach((r,i)=>{
+    const k='c'+i,s=D.chem[k]||{c:0,p:0},ex=r[3]==='제외';
+    h+=`<tr${ex?' style="opacity:.42"':''}><td>${esc(r[0])}</td><td class="mono">${esc(r[1])}</td>
+      <td class="mono ${r[2]>=7?'pt':''}">${r[2]}</td><td><span class="chip${r[3]==='필수'?' a':''}">${r[3]}</span></td>
+      <td class="mono mut">${r[4]||'—'}</td>
+      <td><button class="s ${s.c?'on':''}" data-k="${k}" data-f="c">${s.c?'● 완료':'○'}</button></td>
+      <td><button class="s" data-k="${k}" data-f="p">${s.p}회</button></td></tr>`;
+  });
+  document.getElementById('t-chem').innerHTML=h;
+
+  h='<tr><th>캠벨 12판</th><th>기출</th><th>분류</th><th>개념h</th><th>Phase</th><th>개념</th><th>문제 회독</th></tr>';
+  BIO.forEach((r,i)=>{
+    const k='b'+i,s=D.bio[k]||{c:0,p:0},ex=r[2]==='제외';
+    h+=`<tr${ex?' style="opacity:.42"':''}><td>${esc(r[0])}</td>
+      <td class="mono ${r[1]>=4?'pt':''}">${r[1]}</td><td><span class="chip${r[2]==='필수'?' a':''}">${r[2]}</span></td>
+      <td class="mono mut">${r[3]||'—'}</td><td class="mono mut">${r[4]||'—'}</td>
+      <td><button class="s ${s.c?'on':''}" data-k="${k}" data-f="c" data-b="1">${s.c?'● 완료':'○'}</button></td>
+      <td><button class="s" data-k="${k}" data-f="p" data-b="1">${s.p}회</button></td></tr>`;
+  });
+  document.getElementById('t-bio').innerHTML=h;
+
+  h='<tr><th>표</th><th>구성</th><th>커버 기출</th><th>재현 횟수</th><th>연속 성공</th></tr>';
+  MEMO.forEach((r,i)=>{
+    const k='m'+i,s=D.memo[k]||{n:0,streak:0};
+    h+=`<tr><td>${esc(r[0])}</td><td class="mut" style="font-size:12px">${esc(r[1])}</td>
+      <td class="mono mut" style="font-size:11px">${esc(r[2])}</td>
+      <td><button class="s" data-k="${k}" data-f="n" data-m="1">${s.n}회</button></td>
+      <td><button class="s ${s.streak>=3?'on':''}" data-k="${k}" data-f="streak" data-m="1">${s.streak>=3?'주1회 강등':s.streak+'연속'}</button></td></tr>`;
+  });
+  document.getElementById('t-memo').innerHTML=h;
+
+  const cc=CHEM.filter(r=>r[3]!=='제외').length,cd=CHEM.filter((r,i)=>r[3]!=='제외'&&(D.chem['c'+i]||{}).c).length;
+  const bc=BIO.filter(r=>r[2]!=='제외').length,bd=BIO.filter((r,i)=>r[2]!=='제외'&&(D.bio['b'+i]||{}).c).length;
+  document.getElementById('progsum').innerHTML=
+    `<div class="grid2">
+      <div><div class="row" style="justify-content:space-between"><span>화학 개념</span><span class="mono">${cd} / ${cc}</span></div>
+        <div class="bar"><i style="width:${cc?cd/cc*100:0}%"></i></div></div>
+      <div><div class="row" style="justify-content:space-between"><span>생물 개념</span><span class="mono">${bd} / ${bc}</span></div>
+        <div class="bar"><i style="width:${bc?bd/bc*100:0}%"></i></div></div>
+    </div>`;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button.s[data-k]');if(!b)return;
+  const k=b.dataset.k,f=b.dataset.f;
+  const st=b.dataset.m?D.memo:(b.dataset.b?D.bio:D.chem);
+  const def=b.dataset.m?{n:0,streak:0}:{c:0,p:0};
+  st[k]=st[k]||Object.assign({},def);
+  if(f==='c')st[k].c=st[k].c?0:1;
+  else if(f==='streak')st[k].streak=(st[k].streak+1)%5;
+  else if(f==='p')st[k].p=((st[k].p||0)+1)%11;   // 문제 회독: 0~10, 10 다음 0으로
+  else st[k][f]=(st[k][f]||0)+1;
+  save();progTables();
+});
+
+// ── 체크리스트 ──
+function ckRender(){
+  const d=document.getElementById('ck-date').value||today();
+  const s=D.check[d]||[];
+  document.getElementById('cklist').innerHTML=CK.map((c,i)=>
+    `<label style="display:flex;gap:9px;align-items:center;margin-bottom:7px;font-size:13.5px;color:var(--fg);cursor:pointer">
+      <input type="checkbox" data-ci="${i}" ${s.includes(i)?'checked':''} style="width:auto;margin:0">${c}</label>`).join('');
+  document.getElementById('ck-h').value=D.hours[d]||'';
+}
+document.getElementById('cklist').addEventListener('change',e=>{
+  const i=e.target.dataset.ci;if(i===undefined)return;
+  const d=document.getElementById('ck-date').value||today();
+  D.check[d]=D.check[d]||[];const n=Number(i);
+  const p=D.check[d].indexOf(n);
+  if(e.target.checked){if(p<0)D.check[d].push(n);}else if(p>=0)D.check[d].splice(p,1);
+  save();
+});
+document.getElementById('ck-save').onclick=()=>{
+  const d=document.getElementById('ck-date').value||today();
+  const h=parseFloat(document.getElementById('ck-h').value);
+  if(!isNaN(h)){if(h>8){toast('하루 상한 8시간을 넘었다');}D.hours[d]=h;save();header();toast('저장됨');}
+};
+document.getElementById('ck-date').onchange=ckRender;
+
+// ── 오답 ──
+let curTag='';
+function tagBtns(){
+  document.getElementById('w-tags').innerHTML=TAGS.map(t=>
+    `<button class="s ${curTag===t?'on':''}" data-t="${t}">${t}</button>`).join('');
+  const f=document.getElementById('w-filter');
+  if(f.options.length<=1)TAGS.forEach(t=>f.add(new Option(t,t)));
+}
+document.getElementById('w-tags').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;curTag=b.dataset.t;tagBtns();
+});
+document.getElementById('w-add').onclick=()=>{
+  if(!curTag)return toast('원인을 선택해라');
+  D.wrong.push({d:document.getElementById('w-date').value||today(),
+    sub:document.getElementById('w-sub').value,src:document.getElementById('w-src').value,
+    unit:document.getElementById('w-unit').value,tag:curTag,
+    memo:document.getElementById('w-memo').value});
+  save();['w-src','w-memo'].forEach(i=>document.getElementById(i).value='');
+  curTag='';tagBtns();wrongTable();unitTable();tagStats();header();toast('기록됨');
+};
+function wrongTable(){
+  const ft=document.getElementById('w-filter').value,fs=document.getElementById('w-fsub').value;
+  const L=D.wrong.map((w,i)=>({w,i})).filter(o=>(!ft||o.w.tag===ft)&&(!fs||o.w.sub===fs)).reverse();
+  if(!L.length){document.getElementById('t-wrong').innerHTML='<tr><td class="empty">기록 없음</td></tr>';return;}
+  document.getElementById('t-wrong').innerHTML=
+    '<tr><th>날짜</th><th>과목</th><th>단원</th><th>출처</th><th>원인</th><th>메모</th><th></th></tr>'+
+    L.map(o=>`<tr><td class="mono mut">${esc(o.w.d)}</td><td>${esc(o.w.sub)}</td>
+      <td style="font-size:12.5px">${esc(o.w.unit)}</td><td class="mono mut" style="font-size:11.5px">${esc(o.w.src)}</td>
+      <td><span class="chip a">${esc(o.w.tag)}</span></td><td style="font-size:12.5px">${esc(o.w.memo)}</td>
+      <td><button class="s" data-del="${o.i}">×</button></td></tr>`).join('');
+}
+document.getElementById('t-wrong').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-del]');if(!b)return;
+  D.wrong.splice(Number(b.dataset.del),1);save();wrongTable();unitTable();tagStats();header();
+});
+document.getElementById('w-filter').onchange=wrongTable;
+document.getElementById('w-fsub').onchange=wrongTable;
+function unitTable(){
+  const m={};
+  D.wrong.forEach(w=>{const u=(w.unit||'미분류').trim()||'미분류';
+    m[u]=m[u]||{n:0,sub:w.sub,tags:{}};m[u].n++;m[u].tags[w.tag]=(m[u].tags[w.tag]||0)+1;});
+  const L=Object.entries(m).sort((a,b)=>b[1].n-a[1].n).slice(0,15);
+  if(!L.length){document.getElementById('t-unit').innerHTML='<tr><td class="empty">기록 없음</td></tr>';return;}
+  document.getElementById('t-unit').innerHTML=
+    '<tr><th>단원</th><th>과목</th><th>오답 수</th><th>주 원인</th></tr>'+
+    L.map(([u,v])=>{const top=Object.entries(v.tags).sort((a,b)=>b[1]-a[1])[0];
+      return `<tr><td>${esc(u)}</td><td class="mut">${esc(v.sub)}</td>
+        <td class="mono ${v.n>=5?'pt':''}">${v.n}</td>
+        <td><span class="chip">${esc(top[0])} ${top[1]}</span></td></tr>`;}).join('');
+}
+
+// ── 설명 로그 ──
+document.getElementById('l-save').onclick=()=>saveLog(false);
+document.getElementById('l-copy').onclick=()=>saveLog(true);
+function saveLog(cp){
+  const o={d:document.getElementById('l-date').value||today(),
+    range:document.getElementById('l-range').value,core:document.getElementById('l-core').value,
+    miss:document.getElementById('l-miss').value,gap:document.getElementById('l-gap').value};
+  if(!o.core.trim()&&!o.miss.trim())return toast('내용을 입력해라');
+  if(!o.gap.trim())toast('"설명 못 하는 것"이 비었다 — 인출이 덜 됐다');
+  const ix=D.logs.findIndex(l=>l.d===o.d);
+  if(ix>=0)D.logs[ix]=o;else D.logs.push(o);
+  D.logs.sort((a,b)=>a.d<b.d?1:-1);save();logList();pPick();header();
+  if(cp)copy(mkPrompt(o));else toast('저장됨');
+}
+function logList(){
+  const e=document.getElementById('loglist');
+  if(!D.logs.length){e.innerHTML='<div class="empty">기록 없음</div>';return;}
+  e.innerHTML=D.logs.slice(0,40).map((l,i)=>
+    `<div class="log"><h4>${esc(l.d)} · ${esc(l.range||'범위 미기록')}
+      <button class="s" style="float:right" data-ld="${i}">×</button></h4>
+      ${l.core?`<p><b>핵심</b>\n${esc(l.core)}</p>`:''}
+      ${l.miss?`<p style="margin-top:8px"><b>오답</b>\n${esc(l.miss)}</p>`:''}
+      ${l.gap?`<p style="margin-top:8px" class="pt"><b>★ 설명 못 함</b>\n${esc(l.gap)}</p>`:''}</div>`).join('');
+}
+document.getElementById('loglist').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-ld]');if(!b)return;
+  D.logs.splice(Number(b.dataset.ld),1);save();logList();pPick();header();
+});
+
+// ── 프롬프트 ──
+const HEAD=`나는 경희대학교 약과학과 학사편입(2027학년도)을 준비 중이다.
+시험: 화학 15문항 + 생물학 15문항 / 90분 / 5지선다 / 배점 2·3·5점
+현재 수준: 화학 사실상 제로베이스, 생물은 생명과학1 흔적만 남음
+교재: 줌달 일반화학 + 박인규 2000제 / 캠벨 12판 + 서가영 5000제`;
+const SEVEN=`①개념적 오류 ②논리적 비약 ③암기 부족 ④혼동 개념
+⑤시험 함정 가능성 ⑥추가 확인 사항 ⑦다음 복습 때 다시 물어볼 것`;
+
+function mkPrompt(l){
+  return `${HEAD}
+
+아래는 내가 오늘 공부한 내용을 책을 덮고 스스로 설명한 것이다.
+
+[날짜] ${l.d}
+[범위] ${l.range||'(미기록)'}
+
+[핵심 개념 3개 — 내 말로]
+${l.core||'(미기록)'}
+
+[오늘 틀린 문제]
+${l.miss||'(미기록)'}
+
+[내가 아직 설명 못 하는 것]
+${l.gap||'(미기록)'}
+
+──────────────────────────────
+아래 7개 항목으로 지적해라. 각 항목 3줄 이내로 짧게.
+${SEVEN}
+
+추가 조건:
+- 맞은 부분을 칭찬하지 마라. 틀린 것과 빠진 것만 지적해라.
+- ⑤는 경희대 기출 6개년(2021~2026) 출제 경향 기준으로 판단해라.
+- ⑦은 내가 복습 노트에 그대로 옮겨 적을 수 있게 질문 형태로 써라.
+- 마지막에 "지금 당장 다시 설명해야 할 것" 1개만 지목해라.`;
+}
+function pPick(){
+  const s=document.getElementById('p-pick');const v=s.value;
+  s.innerHTML=D.logs.length?D.logs.map((l,i)=>`<option value="${i}">${esc(l.d)} · ${esc(l.range||'범위 미기록')}</option>`).join('')
+    :'<option value="">로그 없음</option>';
+  if(v&&s.querySelector(`option[value="${v}"]`))s.value=v;
+  pOut();
+}
+function pOut(){
+  const i=document.getElementById('p-pick').value;
+  document.getElementById('p-out').textContent=(i!==''&&D.logs[i])?mkPrompt(D.logs[i]):'설명 로그를 먼저 저장해라.';
+}
+document.getElementById('p-pick').onchange=pOut;
+document.getElementById('p-copy').onclick=()=>{
+  const t=document.getElementById('p-out').textContent;
+  if(t.startsWith('설명 로그를'))return toast('로그가 없다');copy(t);};
+
+function p7(){
+  const u=document.getElementById('p7-unit').value||'(단원명 입력)';
+  const t=`${HEAD}
+
+[D+7 복습] 단원: ${u}
+이 단원을 처음 배운 지 7일 됐고, 지금 책을 덮고 아래처럼 설명했다.
+
+[내 설명]
+(여기에 내 설명을 붙여넣는다)
+
+──────────────────────────────
+아래 7개 항목으로 지적해라. 각 항목 3줄 이내.
+${SEVEN}
+
+추가로 반드시 답해라:
+1. 이 단원이 다른 어느 단원과 결합해 5점 문항으로 나올 수 있는지 2개만 지목해라.
+   (경희대 5점 문항은 6년간 예외 없이 단원 결합형이었다.
+    예: 전기화학×산염기평형, Ksp×표준환원전위, 가계도×연관)
+2. 내 설명에서 "아예 안 나온 것" 중 반드시 알아야 하는 것 3개를 지목해라.
+3. 이 단원에서 내가 가장 틀리기 쉬운 계산 실수 유형 1개를 예측해라.`;
+  document.getElementById('p7-out').textContent=t;return t;
+}
+document.getElementById('p7-unit').oninput=p7;
+document.getElementById('p7-copy').onclick=()=>copy(p7());
+
+const PG={
+evo:`경희대 편입 자연계(약과학과) 생물 문제를 만들어라.
+
+[출제 사양]
+- 5지선다, 각 문항에 [2점]/[3점]/[5점] 배점 표기
+- 90분에 30문항이므로 문항당 3분 내 풀이 가능해야 함
+- 한국어, 전문용어는 (영문) 병기
+
+[범위] 캠벨 12판 23장 소진화 + 집단유전
+[문항 수] 20문항 (2점 7 · 3점 7 · 5점 6)
+
+[배경] 이 단원은 경희대 기출 5문항이 나왔는데 내 문제집(서가영 5000제)
+커버리지는 식생분진 4장 진화 5쪽뿐이다. 이 구멍을 메우는 것이 목적이다.
+
+[반드시 포함할 소재 — 경희대 실제 출제 이력]
+1. 하디-바인베르크 평형 계산 (빈도→유전자형, 역산 포함) — 5문항
+2. 하디-바인베르크를 깨는 요인 5가지 판별 — 2문항
+3. 자연선택 유형: 방향성/분단성/안정화/초우성/음의 빈도의존적 — 4문항
+4. 유전적 부동: 병목효과 vs 창시자효과 — 3문항
+5. 유전자 흐름·이입·격리 — 2문항
+6. 항생제 내성 등 선택압 실험 해석 — 2문항
+7. 캠벨 14·15장(멘델·연관)과 결합한 5점 문항 — 2문항
+
+[난이도] 2021-28·29·30번, 2022-19·26·27번 수준
+[출력] 문제 전체 → 정답 → 해설 순.
+       해설에는 오답 선지가 왜 틀렸는지도 반드시 포함해라.`,
+gene:`경희대 편입 자연계(약과학과) 생물 문제를 만들어라.
+
+[출제 사양]
+- 5지선다, 각 문항에 [2점]/[3점]/[5점] 배점 표기
+- 90분에 30문항이므로 문항당 3분 내 풀이 가능해야 함
+- 한국어, 전문용어는 (영문) 병기
+
+[범위] 캠벨 12판 18장 유전자 발현 조절
+[문항 수] 20문항 (2점 6 · 3점 7 · 5점 7)
+
+[배경] 이 단원은 경희대 기출 최다인 12문항(전체 생물 90문항 중)이 나왔는데
+내 문제집(서가영 5000제 핵심확인 IV 11장)은 6쪽뿐이다. 출제 비중과
+교재 비중이 역전돼 있어서 이 구멍을 메우는 것이 목적이다.
+
+[반드시 포함할 소재 — 6년간 매년 2~3문항씩 돌려쓴 소재]
+1. 원핵 오페론: lac(유도성) vs trp(억제성), 리더 펩티드·감쇠 — 4문항
+   ※ 기출 22-18, 23-22, 26-24. F 플라스미드 merodiploid 상황 포함
+2. 뉴클레오솜·히스톤 구조 — 2문항 ※ 23-21
+3. 히스톤 라이신 아세틸화 vs 메틸화의 전하·응축 효과 — 3문항 ※ 26-27
+4. DNA 메틸화·유전체 각인·에피제네틱 유전 — 3문항 ※ 24-21
+5. 인핸서 vs 프로모터: 위치 독립성, 역위 실험, 염색체 간 이동 — 3문항 ※ 25-21
+6. miRNA vs siRNA: 기원·전구체·작용 방식 차이 — 2문항 ※ 25-23
+7. X 염색체 불활성화: XIST, CpG 섬, 복제 시기 — 2문항 ※ 25-22
+8. 캠벨 17장(전사·번역) 또는 19장(DNA 기술)과 결합한 5점 문항 — 3문항
+
+[난이도] 2025-21·22·23번, 2026-24·27번 수준
+[출력] 문제 → 정답 → 해설(오답 선지 포함) 순`,
+comb:`경희대 편입 자연계(약과학과) 5점 결합형 문제를 만들어라.
+
+[배경] 경희대 기출 6개년(2021~2026)을 전수 분석한 결과, 5점 문항은
+예외 없이 "두 개 이상 단원을 결합한 형태"로 출제된다. 실제 결합 구조:
+- 2021-15: 착물 형성상수 K + 표준환원전위 E° → ΔG°  (배위×전기화학×열역학)
+- 2022-15: 삼투압 → 몰질량 → 열량계 용해열          (총괄성×열화학)
+- 2023-15: Kp 평형 + 표준생성엔탈피 + 르샤틀리에      (평형×열화학)
+- 2024-14: Ksp + E° → 새 반쪽반응 E°                (용해도평형×전기화학)
+- 2026-15: 갈바닉 전지 전위 → 완충용액 Ka 역산        (전기화학×산염기평형)
+- 2026-20: 가계도 + 연관 + 교차율 → 유전거리 cM       (멘델×연관)
+
+5점 10문항 = 총점의 45%다. 단원별 학습만으로는 못 먹는다.
+
+[요청] 위와 같은 구조의 신규 5점 문항을 화학 10 + 생물 10 만들어라.
+
+[화학 결합 조합]
+1. 전기화학×산-염기평형   2. 전기화학×용해도평형
+3. 전기화학×화학열역학     4. 화학평형×열화학
+5. 총괄성×화학량론        6. 반응속도×화학평형
+7. 배위화합물×전기화학     8. 연소분석×총괄성
+9. 기체×화학량론×평형      10. 열화학×결합엔탈피×분자오비탈
+
+[생물 결합 조합]
+1. 유전자발현조절×전사번역  2. 유전자발현조절×유전공학
+3. 멘델×연관×가계도        4. 집단유전×자연선택
+5. 뉴런×세포막(네른스트)    6. 면역×유전자재조합
+7. 내분비×생식주기 그래프   8. 세포호흡×광합성 비교
+9. 세포주기×유세포분석      10. 배설×삼투조절×순환
+
+[조건]
+- 5지선다, [5점] 표기, 계산 문항은 3분 내 완결 가능
+- 그래프·표·모식도를 텍스트로 제시할 수 있으면 포함
+- 각 해설 첫 줄에 "결합 구조: A단원 × B단원"을 명시
+[출력] 문제 → 정답 → 해설 순`};
+function pgOut(){document.getElementById('pg-out').textContent=PG[document.getElementById('pg-pick').value];}
+document.getElementById('pg-pick').onchange=pgOut;
+document.getElementById('pg-copy').onclick=()=>copy(document.getElementById('pg-out').textContent);
+
+// ── 자가진단 ──
+document.getElementById('q-add').onclick=()=>{
+  const w=document.getElementById('q-wk').value.trim();
+  const c=Number(document.getElementById('q-c').value),b=Number(document.getElementById('q-b').value);
+  if(!w)return toast('주차를 입력해라');
+  D.quiz.push({w,c:isNaN(c)?0:c,b:isNaN(b)?0:b,d:today()});save();quizTable();
+  document.getElementById('q-c').value='';document.getElementById('q-b').value='';toast('기록됨');
+};
+function quizTable(){
+  if(!D.quiz.length){document.getElementById('t-quiz').innerHTML='<tr><td class="empty">기록 없음</td></tr>';return;}
+  document.getElementById('t-quiz').innerHTML=
+    '<tr><th>주차</th><th>화학</th><th>생물</th><th>합계</th><th>정답률</th><th>추이</th><th></th></tr>'+
+    D.quiz.map((q,i)=>{const t=q.c+q.b,r=t/30*100;const pv=i>0?(D.quiz[i-1].c+D.quiz[i-1].b):null;
+      const dl=pv===null?'':(t>pv?`<span class="ok">▲ +${t-pv}</span>`:t<pv?`<span class="pt">▼ ${t-pv}</span>`:'<span class="mut">—</span>');
+      return `<tr><td class="mono">${esc(q.w)}</td><td class="mono">${q.c}/15</td><td class="mono">${q.b}/15</td>
+        <td class="mono">${t}/30</td><td class="mono ${r>=70?'ok':r>=50?'warn':'pt'}">${r.toFixed(0)}%</td>
+        <td>${dl}</td><td><button class="s" data-qd="${i}">×</button></td></tr>`;}).join('');
+}
+document.getElementById('t-quiz').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-qd]');if(!b)return;
+  D.quiz.splice(Number(b.dataset.qd),1);save();quizTable();
+});
+
+// ── 주간 일괄 복사 ──
+document.getElementById('wk-copy').onclick=()=>{
+  const f=document.getElementById('wk-from').value;
+  if(!f)return toast('주 시작일(월요일)을 선택해라');
+  const s=new Date(f+'T00:00:00'),days=[];
+  for(let i=0;i<7;i++){const d=new Date(s);d.setDate(s.getDate()+i);
+    days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'));}
+  const L=days.map(d=>D.logs.find(l=>l.d===d)).filter(Boolean);
+  if(!L.length){document.getElementById('wk-info').textContent='해당 주에 로그가 없다.';return toast('로그 없음');}
+  const last=D.quiz[D.quiz.length-1];
+  const c={};TAGS.forEach(t=>c[t]=0);
+  D.wrong.filter(w=>days.includes(w.d)).forEach(w=>{if(c[w.tag]!==undefined)c[w.tag]++;});
+  const t=`${HEAD}
+
+아래는 내가 이번 주 ${L.length}일간 매일 작성한 학습 설명 로그다.
+
+[7일치 설명 로그]
+${L.map(l=>`━━━ ${l.d} · ${l.range||'범위 미기록'} ━━━
+[핵심 개념]
+${l.core||'(미기록)'}
+[틀린 문제]
+${l.miss||'(미기록)'}
+[설명 못 하는 것]
+${l.gap||'(미기록)'}`).join('\n\n')}
+
+[이번 주 자가진단] ${last?`화학 ${last.c}/15, 생물 ${last.b}/15 (합 ${last.c+last.b}/30)`:'(미기록)'}
+[이번 주 오답 원인 분포] ${TAGS.map(x=>`${x} ${c[x]}`).join(' / ')}
+
+──────────────────────────────
+아래 5개만, 각각 3줄 이내로 답해라.
+1. 7일간 반복해서 나타난 개념 오류 패턴 1개
+2. 내가 "설명 못 하겠다"고 적은 것들 중 시험 출제 가능성이 높은 것 3개
+3. 오답 태그 분포에서 읽히는 구조적 문제 1개와 처방
+   (예: 계산실수 40% → 개념 재학습이 아니라 계산 절차 표준화가 필요)
+4. 다음 주 D+16 복습 슬롯에 반드시 넣어야 할 항목 3개
+5. 이번 주 학습에서 "시간을 낭비한 활동" 1개를 지목해라. 없으면 없다고 해라.`;
+  document.getElementById('wk-out').textContent=t;
+  document.getElementById('wk-info').textContent=`${L.length}건 수집됨 (${days[0]} ~ ${days[6]})`;
+  copy(t);
+};
+
+// ── 데이터 ──
+document.getElementById('d-exp').onclick=()=>{
+  const b=new Blob([JSON.stringify(D,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(a._u=b);
+  a.download='khu-tracker-'+today()+'.json';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('내보냄');
+};
+document.getElementById('d-imp').onclick=()=>document.getElementById('d-file').click();
+document.getElementById('d-file').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{D=Object.assign({chem:{},bio:{},memo:{},wrong:[],logs:[],quiz:[],check:{},hours:{}},JSON.parse(r.result));
+    save();init();toast('불러옴');}catch(x){toast('파일 형식 오류');}};
+  r.readAsText(f);
+};
+
+// ── 탭 ──
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');document.getElementById(b.dataset.t).classList.add('on');
+});
+
+// ══════════ ? 도움말 ══════════
+const HELP={
+'오답 원인 분포':`
+<h5>왜 단원이 아니라 원인으로 태그하나</h5>
+<p>"어느 단원을 틀렸나"는 이미 진도표에 있다. 정작 필요한 건 <b>"왜 틀렸나"</b>다. 원인이 다르면 처방이 정반대이기 때문이다. 같은 단원을 10번 틀려도, 원인이 계산실수면 개념 재학습은 시간 낭비다.</p>
+<h5>5종 정의 — 헷갈리면 이 기준으로</h5>
+<table><tr><th>태그</th><th>이럴 때</th></tr>
+<tr><td><b>개념부정확</b></td><td>안다고 생각했는데 미묘하게 틀림. 해설 보고 "아 그게 그거였네" 하는 경우</td></tr>
+<tr><td><b>계산실수</b></td><td>풀이 방향은 맞았는데 숫자·부호·단위에서 틀림</td></tr>
+<tr><td><b>문제해석</b></td><td>조건을 놓침. "단, ~인 경우"를 안 읽음. 함정을 못 봄</td></tr>
+<tr><td><b>시간부족</b></td><td>풀 줄 알았는데 시간 안에 못 끝냄. 유형 인식이 느림</td></tr>
+<tr><td><b>아예모름</b></td><td>손도 못 댐. 배운 적 없거나 완전히 날아감</td></tr></table>
+<h5>40% 넘으면 자동 진단이 뜬다</h5>
+<p>오답이 10건 이상 쌓이고 특정 태그가 40%를 넘으면 이 화면에 <b>처방 박스</b>가 나타난다. 그때 아래 조합도 같이 본다.</p>
+<div class="rule"><b>개념부정확↑ + 아예모름↓</b> → 진도는 나갔는데 밀도가 낮다. 진도를 늦추고 인출을 늘려라<br>
+<b>계산실수↑ + 시간부족↑</b> → 서두르다 틀린다. <b>문제량 20% 감축</b>이 유일한 답<br>
+<b>문제해석↑ + 개념부정확↓</b> → 실력은 있는데 못 읽는다. 회수가 가장 빠른 유형<br>
+<b>아예모름↑ (특정 단원)</b> → 출제빈도 확인 → 상위면 인강, 하위면 <b>버린다</b></div>`,
+
+'오늘 체크리스트':`
+<h5>이 6개가 순공 시간보다 중요하다</h5>
+<p><b>순공 시간이 목표에 못 미친 날이어도, 6개를 지켰으면 그날은 성공이다.</b> 반대로 순공 8시간을 했어도 취침이 02:00이면 그날은 실패다 — 다음 날 두 배로 잃는다.</p>
+<h5>★ 표시 2개는 밀려도 사수</h5>
+<ul>
+<li><b>B6 AI 인출 45분</b> — 읽은 것을 말로 뱉지 않으면 3일 뒤 사라진다. 이 45분이 나머지 7시간을 지킨다</li>
+<li><b>B7 암기표 15분</b> — 격일 2장 백지 재현. 시험까지 약 35회 인출된다</li>
+</ul>
+<p>자를 게 있으면 <b>B3(화학 문제 60분)</b>에서 깎는다. 인출부터 자르면 그날 공부가 통째로 휘발된다.</p>
+<h5>순공 시간 판정</h5>
+<div class="rule"><b>주 43h 이상</b> → 정상, 계획 유지<br>
+<b>주 37~43h</b> → 주의, 다음 주 문제량 10% 감축<br>
+<b>주 37h 미만</b> → 경보, 리커버리 플랜 발동<br>
+<b>기상·취침 성공이 5/7 미만</b> → 순공과 무관하게 경보. 수면이 무너지면 2주 뒤 전부 무너진다</div>`,
+
+'진도 요약':`
+<h5>진행률이 낮아 보여도 정상이다</h5>
+<p>분모에서 <b>제외 단원은 이미 빠져 있다.</b> 화학 22개 중 2개(주족원소·분광학), 생물 38블록 중 4블록(캠1~4·22·24~25·29~34)은 6년간 기출 0문항이라 세지 않는다.</p>
+<h5>Phase별 도달 목표</h5>
+<table><tr><th>시점</th><th>화학</th><th>생물</th></tr>
+<tr><td>W5 (9/20)</td><td>줌달 Ch1~10, Ch21</td><td>캠벨 5~13장</td></tr>
+<tr><td>W10 (10/25)</td><td><b>Ch18 전기화학까지 개념 완료</b></td><td>캠벨 14~19·23·48장</td></tr>
+<tr><td>W15 (11/29)</td><td>전 범위 문제 회전</td><td>동물생리 전 범위</td></tr>
+<tr><td>W19</td><td colspan="2">신규 진입 0 · 기출 6개년 3회전</td></tr></table>
+<p><b>W10까지 전기화학 개념 완료</b>가 이 계획의 최대 관문이다. 기출 15문항으로 화학 1위인데 위계상 가장 마지막에 배우는 단원이라, 여기가 밀리면 전체가 흔들린다.</p>`,
+
+'화학 — 줌달 / 박인규 2000제':`
+<h5>표 읽는 법</h5>
+<ul>
+<li><b>기출</b> = 2021~2026 6개년 90문항 중 그 단원이 필요한 문항 수. <span class="pt">주황색</span>은 7문항 이상</li>
+<li><b>분류</b> = 필수 / 중요 / 최소 / 제외. 제외는 회색으로 흐리게 표시된다</li>
+<li><b>개념h</b> = 줌달을 읽는 데 배정한 시간. 문제 푸는 시간은 별도다</li>
+</ul>
+<h5>회독 카운터 규칙</h5>
+<p><b>0 → 10까지 올라가고, 10 다음 클릭하면 0으로 돌아온다.</b> 현실적으로 한 단원을 10회 넘게 도는 일은 없다.</p>
+<div class="rule">1회독 = 처음 푼 것 · 2회독 = 오답만 다시 · 3회독 = 전체를 다시 · 4회독 이상 = 최다출제 7단원에만 해당</div>
+<h5>문제집을 다 풀지 않는다 — 선별 기준</h5>
+<table><tr><th>단원</th><th>방식</th></tr>
+<tr><td><b>17·06·11·14·18·03·07</b> (최다출제 7)</td><td><b>전량</b></td></tr>
+<tr><td>04·05·08·10·12·13·15·16</td><td>앞에서부터 <b>85%</b></td></tr>
+<tr><td>01·02·09</td><td>앞에서부터 <b>70%</b></td></tr>
+<tr><td>19 핵화학</td><td>반감기 계산 10문항만</td></tr>
+<tr><td>20 점군</td><td>판정 플로차트 암기 + 5문항</td></tr>
+<tr><td><b>21 분광학</b></td><td><b>한 문제도 풀지 않는다</b> (6년 0문항)</td></tr></table>
+<h5>★ 뒤쪽 15%를 남기는 이유</h5>
+<p>손대지 않고 남긴 <b>마지막 2~3쪽</b>이 그 주 일요일 <b>자가진단 문항</b>이 된다. 난이도·유형이 학습 내용과 정확히 일치하므로 별도 문제원을 살 필요가 없다.</p>
+<h5>⚠️ 2000제에 없는 구멍</h5>
+<p><b>유기화학은 2000제에 단원 자체가 없는데 기출은 4년 연속 나온다</b>(23-1, 24-9, 25-3, 26-3). 줌달 Ch22로 메운다. 출제 수준은 작용기 명칭·이성질체·염기도 비교 정도라 깊이 들어갈 필요 없다.</p>`,
+
+'생물 — 캠벨 12판 / 서가영 5000제':`
+<h5>★ 서가영 장 번호 = 캠벨 장 번호</h5>
+<p>목차를 실물 대조한 결과 <b>정확히 일치</b>한다. 캠벨 N장 읽고 → 서가영 N장 풀면 된다.
+<b>단 핵심확인 IV만 자체 번호(1~25장)</b>를 쓴다. 예: 핵심확인 IV "9장 DNA 복제" = 캠벨 16장.</p>
+<h5>서가영 4단 구조 = 그대로 회독 시스템</h5>
+<table><tr><th>파트</th><th>쪽</th><th>언제</th></tr>
+<tr><td>개념확인 I</td><td>6~72</td><td>캠벨 읽은 <b>당일</b></td></tr>
+<tr><td>개념확인 II</td><td>74~115</td><td><b>D+3</b> 복습 슬롯</td></tr>
+<tr><td>개념확인 III</td><td>118~166</td><td>일요일 <b>자가진단</b></td></tr>
+<tr><td>핵심확인 IV</td><td>170~295</td><td><b>5점 대비 본게임</b> (Phase 2~3)</td></tr>
+<tr><td>식생분진</td><td>302~316</td><td>Phase 3 후반 1회</td></tr></table>
+<h5>캠벨을 다 읽지 않는다</h5>
+<p>전 56장 정독 = <b>224시간</b>. 생물 예산의 64%를 읽기에만 쓰게 되어 <b>물리적으로 불가능</b>하다. 선별 후 <b>103시간</b>으로 줄였다.</p>
+<div class="rule"><b>완전 제외 (기출 0문항):</b> 1~4장(원자·물·탄소 — 줌달로 중복) / 22장 계통발생 / 24·25장 종분화·대진화 / 29~34장 생물다양성<br>
+<b>정독 제외, 문제만:</b> 35~39장 식물 · 51~56장 생태 (250쪽 읽어서 3문항)<br>
+<b>단 23장 소진화는 살린다</b> — 진화 단원 중 유일하게 5문항</div>
+<h5>정독 2회 지정은 18장 하나뿐</h5>
+<p>캠벨 18장(유전자 발현 조절)은 <b>기출 12문항으로 2위의 2.4배</b>다. 오페론·히스톤·메틸화·인핸서·miRNA·X불활성화를 매년 다른 소재로 돌려쓰므로 한 번 읽기로는 안 된다.</p>
+<h5>⚠️ 서가영이 못 메우는 구멍 2곳</h5>
+<ul>
+<li><b>진화</b> — 기출 5문항인데 식생분진 <b>5쪽</b>뿐</li>
+<li><b>유전자 발현 조절</b> — 기출 12문항인데 핵심확인 IV <b>6쪽</b>뿐 (유전공학은 14쪽인데도)</li>
+</ul>
+<p>→ <b>프롬프트 탭</b>의 문제 생성 프롬프트로 메운다.</p>`,
+
+'암기표 6장 — 백지 재현':`
+<h5>왜 표로 압축하나</h5>
+<p>동물생리는 기출 30문항(전체의 33%)인데 캠벨 272쪽이다. <b>3회독하면 87시간</b>으로 예산 초과다.
+그래서 <b>비싼 것(읽기)은 2회 / 싼 것(표 7분)은 35회</b>로 쪼갰다. 표 하나 백지 재현이 7분이라 반복이 싸다.</p>
+<h5>운용 규칙</h5>
+<ul>
+<li><b>W10(10/19)부터 시험 전날까지 매일 15분</b>, 격일로 2장씩</li>
+<li>백지에 재현 → 원본과 대조 → <b>틀린 칸만 빨강 표시</b></li>
+<li>3회 연속 완벽 재현하면 <b>주 1회로 강등</b> (연속 성공 버튼이 "주1회 강등"으로 바뀐다)</li>
+<li>강등된 자리에는 오답 태그가 몰린 항목으로 새 표를 만든다</li>
+</ul>
+<div class="rule"><b>이 15분은 복습 60분 상한에 포함되지 않는다.</b> 별도 트랙이며, 밀렸을 때 가장 먼저 지켜야 할 15분이다.</div>
+<h5>동물생리 3단 노출 구조</h5>
+<table><tr><th>단계</th><th>시점</th><th>내용</th></tr>
+<tr><td>1단 골격</td><td>W10</td><td>캠40~50 각 장 40분씩, 뼈대만 (6.7h)</td></tr>
+<tr><td>2단 본학습</td><td>W11~W14</td><td>출제빈도 순 정독 (33.5h)</td></tr>
+<tr><td>3단 인출</td><td>W10~시험</td><td>이 표 6장, 격일 2장 (약 35회)</td></tr></table>`,
+
+'오답 입력':`
+<h5>모든 오답을 다 적지 않는다</h5>
+<p>하루 40문항을 틀리면 40개를 다 적는 게 아니라, <b>"같은 원인"끼리 묶어서 대표 1~3개만</b> 적는다. 기록 자체가 목적이 아니라 <b>패턴을 보는 것</b>이 목적이다.</p>
+<h5>"진짜 원인" 판정이 이 앱의 핵심</h5>
+<p>해설을 보고 <b>"아 맞다"</b> 하면 → 개념부정확 (아예모름 아님).<br>
+해설을 보고도 <b>"이게 왜 이렇게 되지"</b> 하면 → 아예모름.<br>
+이 구분이 흐려지면 통계가 쓸모없어진다.</p>
+<h5>단원 칸은 통일해서 적어라</h5>
+<p><code>줌달 Ch6 열화학</code>처럼 <b>매번 똑같은 문자열</b>로 적어야 아래 "단원별 집중도"가 제대로 뭉친다. 오늘 "Ch6", 내일 "열화학"으로 적으면 따로 세어진다.</p>`,
+
+'단원별 오답 집중도':`
+<h5>오답 5건 이상인 단원이 진짜 약점이다</h5>
+<p><span class="pt">주황색 숫자</span>가 그 기준이다. 여기 뜬 단원을 <b>기출 출제빈도와 대조</b>해서 처리한다.</p>
+<div class="rule"><b>고출제 × 오답 많음</b> → 최우선 재학습. 인강 발동 대상<br>
+<b>저출제 × 오답 많음</b> → <b>버린다.</b> 시간당 회수가 최악이다<br>
+<b>고출제 × 오답 적음</b> → 유지. 지금 잘 가고 있다</div>
+<h5>버려도 되는 저출제 단원 목록</h5>
+<p><b>화학:</b> Ch1·2 기초 / Ch10 액체와 고체 / Ch19 핵화학 / Ch20 주족원소 / 점군 / 분광학<br>
+<b>생물:</b> 캠40 동물의 몸 / 42 소화 / 46 발생 / 21 진화작동 / 27 원핵 / 28 진핵기원 / 식물 / 생태</p>`,
+
+'오답 목록':`
+<h5>이 목록은 D+1 복습의 재료다</h5>
+<p>복습 슬롯에서 <b>D+1은 오답만 다시 푼다.</b> 개념은 안 본다. 화학 3분/문항, 생물 2분/문항.</p>
+<h5>이월 금지 항목</h5>
+<p>복습이 60분을 넘으면 이월하는데, <b>"개념부정확"과 "아예모름" 태그가 붙은 항목은 절대 이월하지 않는다.</b> 이 둘은 하루만 지나도 회복 비용이 3배가 된다.</p>
+<h5>3일 소멸 규칙</h5>
+<p>3일 연속 밀린 복습 항목은 <b>지운다. 죄책감 없이.</b> 우선순위 규칙상 3일 연속 밀린 건 항상 "버려도 되는 것"(D+3 이하 · 저출제 단원)이다.
+단, 소멸시킨 항목이 그 주 자가진단에서 오답으로 나오면 <b>다음 주 D+1로 강제 복귀</b>시킨다.</p>`,
+
+'오늘의 설명 (B6 인출 블록 · 15분)':`
+<h5>B6 45분의 내부 구조</h5>
+<table><tr><th>구간</th><th>분</th><th>하는 것</th></tr>
+<tr><td>① 백지 인출</td><td>10</td><td>책 <b>다 덮고</b> 빈 종이에 쓴다. 못 쓰는 부분이 오늘의 구멍</td></tr>
+<tr><td>② 설명 작성</td><td>15</td><td><b>이 화면</b>에 입력</td></tr>
+<tr><td>③ AI 피드백</td><td>10</td><td>프롬프트 탭 → 복사 → AI에 붙여넣기</td></tr>
+<tr><td>④ 재설명</td><td>10</td><td>지적받은 것만 <b>다시 설명</b>. 이걸 빼면 앞 35분이 낭비</td></tr></table>
+<h5>★ "설명 못 하는 것" 칸이 가장 중요하다</h5>
+<p>여기가 비어 있으면 <b>그날은 인출을 제대로 안 한 것</b>이다. 매일 최소 1개는 나와야 정상이다. 비운 채로 저장하면 경고가 뜬다.</p>
+<h5>절대 규칙 3개</h5>
+<ul>
+<li><b>책을 보면서 설명하지 않는다.</b> 그건 인출이 아니라 낭독이다</li>
+<li><b>"이해했다"는 판단을 스스로 하지 않는다.</b> 설명해서 막히면 이해 못 한 것이다</li>
+<li><b>밀려도 45분은 안 자른다.</b> B3에서 깎는다</li>
+</ul>`,
+
+'누적 기록':`
+<h5>일요일에 7일치를 한 번에 쓴다</h5>
+<p><b>주간 결산 탭 → 주간 일괄 복사</b>로 그 주 로그 7개를 묶어 AI에 제출한다. 하루 단위로는 안 보이던 <b>반복 패턴</b>이 7일치를 붙이면 드러난다.</p>
+<h5>같은 날짜로 저장하면 덮어쓴다</h5>
+<p>하루에 하나만 남는 구조다. 오전에 저장하고 오후에 추가하려면 기존 내용에 이어 쓴 뒤 다시 저장하면 된다.</p>`,
+
+'일일 프롬프트 — 7개 검사 항목':`
+<h5>7개 항목이 하는 일</h5>
+<table><tr><th>항목</th><th>잡아내는 것</th></tr>
+<tr><td>①개념적 오류</td><td>사실관계가 틀린 곳</td></tr>
+<tr><td>②논리적 비약</td><td>중간 단계를 건너뛴 곳</td></tr>
+<tr><td>③암기 부족</td><td>알아야 하는데 안 나온 것</td></tr>
+<tr><td>④혼동 개념</td><td>비슷한 것끼리 섞은 곳</td></tr>
+<tr><td>⑤시험 함정</td><td>경희대 기출이 파고들 지점</td></tr>
+<tr><td>⑥추가 확인</td><td>지금 안 보면 나중에 터질 것</td></tr>
+<tr><td>⑦다음 복습 질문</td><td><b>D+3/D+7 슬롯의 질문 목록이 된다</b></td></tr></table>
+<h5>★ ⑦번은 반드시 옮겨 적는다</h5>
+<p>AI가 준 ⑦번 질문을 노트에 옮겨 적어야 <b>다음 복습 때 쓸 재료</b>가 생긴다. 이걸 안 하면 복습 슬롯에서 뭘 물어볼지 매번 다시 고민하게 된다.</p>
+<h5>피드백 받고 끝내지 마라</h5>
+<p>프롬프트 마지막에 <b>"지금 당장 다시 설명해야 할 것 1개"</b>를 지목하게 해뒀다. 그것만 다시 설명하는 게 ④ 재설명 10분이다.</p>`,
+
+'단원 프롬프트 — D+7 복습용':`
+<h5>일일 프롬프트와 뭐가 다른가</h5>
+<p>일일은 <b>그날 배운 것</b>, 이건 <b>단원 하나 전체</b>다. D+7 복습 슬롯에서 쓴다. 챕터당 약 12분.</p>
+<h5>★ 이 프롬프트만의 핵심 질문</h5>
+<p><b>"이 단원이 어느 단원과 결합해 5점 문항으로 나올 수 있는지 2개 지목"</b> — 이게 5점 대비의 시작이다.</p>
+<div class="rule">경희대 5점 문항은 6년간 <b>예외 없이 단원 결합형</b>이었다. 5점 10문항 = 총점의 45%. 단원별 학습만으로는 못 먹는다.</div>
+<h5>사용 순서</h5>
+<ol style="padding-left:17px;margin:0">
+<li>단원명 입력 → 프롬프트 복사</li>
+<li>AI 창에 붙여넣고, <b>"(여기에 내 설명을 붙여넣는다)" 자리에 직접 설명을 써넣는다</b></li>
+<li>7개 항목 + 결합유형 2개 + 빠진 것 3개를 받는다</li>
+</ol>`,
+
+'문제 생성 프롬프트 — 문제집 구멍 메우기':`
+<h5>왜 필요한가 — 교재 커버리지가 출제와 어긋난 2곳</h5>
+<table><tr><th>구멍</th><th>기출</th><th>교재</th></tr>
+<tr><td>진화·집단유전</td><td><b>5문항</b></td><td>식생분진 <b>5쪽</b></td></tr>
+<tr><td>유전자 발현 조절</td><td><b>12문항</b> (최다)</td><td>핵심확인 IV <b>6쪽</b></td></tr></table>
+<p>유전공학은 기출 5문항인데 교재가 14쪽이다. <b>출제 비중과 교재 비중이 역전</b>돼 있는 지점이 위 2곳이다.</p>
+<h5>투입 시점</h5>
+<ul>
+<li><b>진화</b> — W7(학습 직후) · W13 · W17, 회당 20문항</li>
+<li><b>유전자 발현 조절</b> — W8 · W14 · W17, 회당 20문항</li>
+<li><b>5점 결합유형</b> — W14 · W16 · W17, 회당 화10+생10</li>
+</ul>
+<h5>AI 생성 문제를 쓸 때 주의</h5>
+<p>기출이 아니므로 <b>정답이 틀릴 수 있다.</b> 해설이 캠벨과 어긋나면 <b>캠벨이 옳다.</b>
+그래서 프롬프트에 "오답 선지가 왜 틀렸는지도 반드시 포함"을 넣어뒀다 — 해설이 부실하면 그 문제는 버려라.</p>`,
+
+'자가진단 기록':`
+<h5>매주 일요일 08:15~09:45 · 시험과 동일 조건</h5>
+<p>30문항(화15+생15) 90분, 타이머 필수. <b>문항은 사지 않는다</b> — 각 단원을 풀 때 마지막 2~3쪽을 손대지 않고 남기면 그게 그 주 진단 문항이 된다.</p>
+<h5>목표 정답률 곡선</h5>
+<table><tr><th>주차</th><th>화학</th><th>생물</th><th>미달</th></tr>
+<tr><td>W1~W2</td><td>50→55%</td><td>55→60%</td><td>각 −10%p</td></tr>
+<tr><td>W4</td><td>58%</td><td>63%</td><td>48/53%</td></tr>
+<tr><td>W6~W8</td><td>60→65%</td><td>65→70%</td><td>각 −10%p</td></tr>
+<tr><td>W11~W12</td><td>70→72%</td><td>72→75%</td><td>각 −10%p</td></tr>
+<tr><td>W14</td><td>75%</td><td>78%</td><td>65/68%</td></tr>
+<tr><td>W16</td><td>78%</td><td>80%</td><td>68/70%</td></tr></table>
+<p><b>최종 목표 = 30문항 중 23~24개 (77~80%).</b> 만점이 아니라, 5점 문항을 절반 이상 확보하면서 2·3점을 거의 다 먹는 구조다.</p>
+<h5>실전 모의 6회는 최신 연도를 아껴 쓴다</h5>
+<div class="rule">W3=2021 · W9=2022 · W13=2023 · W15=2024 · W17=2025 · <b>W18=2026</b><br>
+가장 최근 경향이 담긴 2026을 <b>가장 준비된 상태에서</b> 써야 정보가 낭비되지 않는다. 모의는 <b>14:00 시작</b>으로 친다 — 실제 시험이 14:00이다.</div>
+<h5>W3 첫 모의는 점수를 보는 게 아니다</h5>
+<p>그 시점엔 화학 Ch1~6, 생물 캠5~12만 배운 상태다. <b>20점대가 나온다. 정상이다.</b>
+30문항을 <b>①배웠고 맞음 ②배웠는데 틀림 ③아직 안 배움 ④배워도 못 풀 것</b>으로 분류하고, <b>④가 5개 이상이면 범위를 더 쳐낸다.</b></p>`,
+
+'주간 일괄 복사':`
+<h5>일요일 11:00~11:30에 쓴다</h5>
+<p>주 시작일(<b>월요일</b>)을 고르면 그 주 7일치 설명 로그 + 자가진단 점수 + 오답 태그 분포가 한 덩어리로 조립되어 <b>자동 복사</b>된다.</p>
+<h5>AI에게 묻는 5가지</h5>
+<ol style="padding-left:17px;margin:0">
+<li>7일간 반복된 개념 오류 패턴 1개</li>
+<li>"설명 못 하겠다"고 적은 것 중 출제 가능성 높은 것 3개</li>
+<li>오답 태그 분포의 구조적 문제 + 처방</li>
+<li>다음 주 D+16에 넣을 항목 3개</li>
+<li><b>이번 주 시간을 낭비한 활동 1개</b></li>
+</ol>
+<p>5번이 특히 중요하다. 매주 하나씩 없애면 19주 뒤에는 낭비가 거의 사라진다.</p>`,
+
+'백업':`
+<h5>⚠️ 데이터는 이 브라우저에만 있다</h5>
+<p>서버가 없다. 브라우저 캐시를 지우거나, 시크릿 모드로 열거나, 다른 기기에서 열면 <b>기록이 보이지 않는다.</b></p>
+<div class="rule"><b>주 1회 — 일요일 결산 때 JSON 내보내기.</b> 파일은 클라우드나 메일에 보관해라. 19주치 기록이 날아가면 복구 방법이 없다.</div>
+<h5>기기를 옮길 때</h5>
+<p>기존 기기에서 내보낸 JSON을 새 기기에서 불러오면 그대로 이어진다. <b>불러오기는 기존 데이터를 덮어쓴다</b> — 합치지 않는다.</p>`,
+
+'계획 요약':`
+<h5>이 앱이 못 하는 것</h5>
+<p>정적 HTML이라 <b>API 호출이 불가능하다.</b> 프롬프트를 조립하고 복사하는 데까지만 담당하고, <b>피드백은 네가 AI에 붙여넣고 받아온다.</b> 앱 안에서 피드백이 생성되지 않는 건 버그가 아니라 설계다.</p>
+<h5>세부 계획은 어디에</h5>
+<p><code>plan/</code> 폴더의 5개 문서(00~04)와 PDF에 있다. 이 앱은 <b>실행과 기록</b>만 담당한다.</p>
+<table><tr><th>문서</th><th>내용</th></tr>
+<tr><td>00 범위분석</td><td>기출 180문항 분류 · 필수/중요/제외</td></tr>
+<tr><td>01 로드맵</td><td>주차별 계획 · 재설계 프롬프트</td></tr>
+<tr><td>02 주간템플릿</td><td>요일별 블록 (B1~B8)</td></tr>
+<tr><td>03 복습스케줄</td><td>D+1/3/7/16 · 이월 규칙</td></tr>
+<tr><td>04 생활고정표</td><td>기상~취침 고정 시각</td></tr></table>`
+};
+
+function buildHelp(){
+  document.querySelectorAll('section h2').forEach(h=>{
+    const key=h.textContent.trim();
+    if(!HELP[key])return;
+    const b=document.createElement('button');
+    b.className='qb'; b.type='button'; b.textContent='?';
+    b.setAttribute('aria-label','설명 보기');
+    h.appendChild(b);
+    const box=document.createElement('div');
+    box.className='hbox'; box.innerHTML=HELP[key];
+    let ref=h.nextElementSibling;
+    if(ref&&ref.classList.contains('hint')){ ref.after(box); } else { h.after(box); }
+    b.onclick=()=>{ const on=box.classList.toggle('on'); b.classList.toggle('on',on); };
+  });
+}
+
+function init(){
+  ['ck-date','w-date','l-date'].forEach(i=>{if(!document.getElementById(i).value)document.getElementById(i).value=today();});
+  buildHelp();
+  header();progTables();ckRender();tagBtns();wrongTable();unitTable();
+  tagStats();logList();pPick();p7();pgOut();quizTable();
+}
+load();init();
+})();
+</script>
+</body>
+</html>
